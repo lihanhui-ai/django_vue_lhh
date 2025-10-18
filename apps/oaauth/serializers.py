@@ -1,0 +1,38 @@
+from rest_framework import serializers
+from apps.department.models import OAUser, UserStatusChoices, OADepartment
+
+
+class DepartmentTreeSerializer(serializers.ModelSerializer):
+    """
+    部门树形结构序列化器
+    """
+    children = serializers.SerializerMethodField()
+    
+    class Meta:
+        model = OADepartment
+        fields = ['id', 'name', 'code', 'intro', 'children']
+    
+    def get_children(self, obj):
+        # 递归序列化子部门
+        children = obj.children.filter(is_active=True)
+        return DepartmentTreeSerializer(children, many=True).data
+
+
+class DepartmentSerializer(serializers.ModelSerializer):
+    """
+    部门序列化器
+    """
+    parent_name = serializers.CharField(source='parent.name', read_only=True)
+    
+    class Meta:
+        model = OADepartment
+        fields = '__all__'
+        read_only_fields = ('created_at', 'updated_at')
+
+
+class UserSerializer(serializers.ModelSerializer):
+    department = DepartmentSerializer(read_only=True)
+    
+    class Meta:
+        model = OAUser
+        fields = ['uid', 'email', 'realname', 'date_joined', 'status', 'department']

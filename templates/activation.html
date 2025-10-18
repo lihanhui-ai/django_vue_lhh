@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>账号激活</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .activation-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            width: 400px;
+            text-align: center;
+        }
+        .activation-title {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .user-info {
+            margin: 20px 0;
+            text-align: left;
+        }
+        .info-item {
+            margin: 10px 0;
+        }
+        .info-label {
+            font-weight: bold;
+            color: #555;
+        }
+        .activate-btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            font-size: 16px;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .activate-btn:hover {
+            background-color: #0069d9;
+        }
+        .activate-btn:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        .message {
+            margin-top: 20px;
+            padding: 10px;
+            border-radius: 4px;
+        }
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        .email-input {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        .form-group {
+            margin: 15px 0;
+            text-align: left;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .activation-link {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: white;
+            text-decoration: none;
+            border-radius: 4px;
+        }
+        .activation-link:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+    <div class="activation-container">
+        <h2 class="activation-title">账号激活</h2>
+        
+        {% if message %}
+        <div class="message {{ message_type }}">
+            {{ message }}
+        </div>
+        {% endif %}
+
+        {% if user %}
+        <div class="user-info">
+            <div class="info-item">
+                <span class="info-label">邮箱：</span>
+                <span>{{ user.email }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">姓名：</span>
+                <span>{{ user.realname }}</span>
+            </div>
+            <div class="info-item">
+                <span class="info-label">部门：</span>
+                <span>{{ user.department.name|default:"暂无部门" }}</span>
+            </div>
+        </div>
+
+        {% if user.status != 1 %}
+        <form id="activationForm" method="post">
+            {% csrf_token %}
+            <input type="hidden" name="email" value="{{ user.email }}">
+            <button type="submit" class="activate-btn">激活账号</button>
+        </form>
+        {% else %}
+        <div class="message success">
+            账号已经激活
+        </div>
+        {% endif %}
+        {% else %}
+        <!-- 当没有用户信息时，显示邮箱输入表单 -->
+        <form id="emailForm" method="get">
+            <div class="form-group">
+                <label for="email">邮箱地址：</label>
+                <input type="email" id="email" name="email" class="email-input" placeholder="请输入您的邮箱地址" required>
+            </div>
+            <button type="submit" class="activate-btn">查找账号</button>
+        </form>
+        {% endif %}
+
+        <script>
+            // 如果有成功消息提示，则隐藏表单
+            document.addEventListener('DOMContentLoaded', function() {
+                const messageElement = document.querySelector('.message');
+                const formElement = document.getElementById('activationForm');
+                
+                if (messageElement && formElement) {
+                    // 根据消息类型决定是否隐藏表单
+                    if (messageElement.classList.contains('success')) {
+                        formElement.style.display = 'none';
+                    }
+                }
+            });
+        </script>
+    </div>
+</body>
+</html>
