@@ -1,18 +1,15 @@
-
-
-from pathlib import Path
-import pymysql
 import os
 import environ
+from pathlib import Path
+import pymysql
 
-env = environ.Env()
-BASE_DIR = Path(__file__).resolve().parent.parent
-# 读取.env文件，在服务器项目的根路径上要创建一个
-environ.Env.read_env(os.path.join(BASE_DIR, '.env'))
-pymysql.install_as_MySQLdb()
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+env = environ.Env()
+# 读取.env文件，在服务器项目的根路径上要创建一个
+environ.Env.read_env(os.path.join(BASE_DIR, '.env'))
+pymysql.install_as_MySQLdb()
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
@@ -21,7 +18,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-0q$#$a8m^t+_1bpv9@v3)mz3)(od&xn4c=3)lev-_ad7gza*!j'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = False
+DEBUG = True
 
 ALLOWED_HOSTS = ['*']  # 允许所有主机访问，仅用于开发环境
 
@@ -198,7 +195,7 @@ LOGGING = {
        'file': {
            'level': 'DEBUG',
            'class': 'logging.FileHandler',
-           'filename': '/data/log/oa.log',
+           'filename': BASE_DIR / 'logs/oa.log',
            'formatter': 'verbose'
        },
     },
