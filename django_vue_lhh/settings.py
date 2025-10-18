@@ -21,7 +21,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 SECRET_KEY = 'django-insecure-0q$#$a8m^t+_1bpv9@v3)mz3)(od&xn4c=3)lev-_ad7gza*!j'
 
 # SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
+DEBUG = False
 
 ALLOWED_HOSTS = ['*']  # 允许所有主机访问，仅用于开发环境
 
