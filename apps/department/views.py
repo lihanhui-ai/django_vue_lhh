@@ -213,3 +213,11 @@ class CarouselImageViewSet(ModelViewSet):
         if not (request.user.department and request.user.department.name == '董事会'):
             return Response({'detail': '您没有权限执行此操作'}, status=status.HTTP_403_FORBIDDEN)
         return super().destroy(request, *args, **kwargs)
+
+
+# apps/home/views.py
+class HealthCheckView(APIView):
+    def get(self, request):
+        return Response({"code": 200})
+
+

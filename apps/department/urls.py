@@ -11,5 +11,6 @@ router.register('', views.DepartmentViewSet)
 urlpatterns = [
     path('tree/', views.DepartmentTreeView.as_view(), name='tree'),
     path('stats/', views.DepartmentStatsView.as_view(), name='stats'),
+    path('health', views.HealthCheckView.as_view(), name='health_check'),
     path('', include(router.urls)),
 ]
