@@ -71,6 +71,10 @@ class CarouselImageSerializer(serializers.ModelSerializer):
         model = CarouselImage
         fields = ['id', 'title', 'image', 'image_url', 'order', 'is_active', 'created_at']
         read_only_fields = ('created_at', 'updated_at')
+        # 确保image字段可以被写入
+        extra_kwargs = {
+            'image': {'write_only': True}
+        }
     
     def get_image_url(self, obj):
         request = self.context.get('request')
