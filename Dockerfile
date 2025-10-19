@@ -1,6 +1,6 @@
 FROM python:3.13
 
-COPY . /www/
+COPY . /home/lihanhui/www/
 
 WORKDIR /www
 
